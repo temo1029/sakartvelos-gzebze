@@ -1,0 +1,10 @@
+node_modules/
+dist/
+www/
+android/out/
+build/raw.png
+*.jks
+*.pem
+*.idsig
+password.txt
+dist.log

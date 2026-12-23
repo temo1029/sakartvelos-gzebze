@@ -1,0 +1,64 @@
+{
+  "name": "sakartvelos-gzebze",
+  "productName": "Sakartvelos Gzebze",
+  "version": "1.0.0",
+  "description": "3D driving game",
+  "author": "Sakartvelos Gzebze",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "resedit": "^3.1.1"
+  },
+  "scripts": {
+    "start": "electron .",
+    "web": "python3 tools/pack.py",
+    "dist": "npm run web && electron-builder --win portable --linux AppImage --x64 --publish never"
+  },
+  "build": {
+    "appId": "ge.gzebze.game",
+    "productName": "Sakartvelos Gzebze",
+    "files": [
+      "main.js",
+      "updater.js",
+      "update-source.json",
+      "www/**",
+      "build/icon.png",
+      "!node_modules"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "normal",
+    "afterPack": "./after-pack.js",
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Sakartvelos-Gzebze-Windows.exe"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Game"
+    },
+    "appImage": {
+      "artifactName": "Sakartvelos-Gzebze-Linux.AppImage"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://example.invalid/"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/temo1029/sakartvelos-gzebze.git"
+  }
+}
