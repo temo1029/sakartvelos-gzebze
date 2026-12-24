@@ -8,3 +8,6 @@ build/raw.png
 *.idsig
 password.txt
 dist.log
+server/public/
+server/node_modules/
+server/.wrangler/

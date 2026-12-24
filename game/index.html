@@ -12,7 +12,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--w);font:16px/1.45 "Noto Sans Georgian",FreeSans,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;-webkit-touch-callout:none;font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:2px solid var(--w);outline-offset:3px}
 [hidden]{display:none!important}
 h1,h2,h3,b{font-stretch:76%;font-weight:800}
@@ -109,6 +109,7 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
 #pad #ped{display:grid;grid-template-columns:repeat(2,auto)}#pad #gas{box-shadow:inset 0 0 0 2.500px #fff;font-size:15px}
 #turbo.has{background:var(--a)!important}
 @media(pointer:coarse){#pad:not([hidden]){display:flex}#tach{right:8px;bottom:auto;top:74px;width:128px}#map{bottom:auto;top:92px;width:92px}}
+@media(pointer:coarse) and (max-width:699px){#hud #rk{position:absolute;left:0;top:172px;margin:0}}
 @media(pointer:coarse) and (min-width:700px){#tach{right:auto;top:auto;left:50%;transform:translateX(-50%);bottom:8px;width:170px}#map{top:auto;bottom:100px}}
 .ov{position:fixed;inset:0;z-index:4;display:grid;place-items:center start;padding:24px clamp(20px,7vw,110px);overflow:auto;background:linear-gradient(90deg,#090b0ef2,#090b0eb8 50%,#090b0e30)}
 .sg{width:min(540px,100%)}
@@ -781,10 +782,12 @@ function show(id){for(const i of['menu','pause','end'])$(i).hidden=i!=id;$('hud'
 /* every start lays a new road: bends, hills, jumps, trees and mountains; only the towns along the way stay */
 function reroll(t){t.seed=1+Math.random()*9998|0;const n=t.sea?2:3,hi=t.sea?.42:.93,c=[];for(let i=0;i<400&&c.length<n;i++){const p=.09+Math.random()*(hi-.09);if(t.stops.every(q=>Math.abs(q[0]-p)>.035)&&c.every(q=>Math.abs(q-p)>.1))c.push(p)}t.cr=c.sort((a,b)=>a-b)}
 let busyGo=false;
-function go(){if(tourOf().free){if(N&&!host()||busyGo)return;if(N)return say('ონლაინში ჯერ მხოლოდ ტურებია. აირჩიე სხვა რუკა.',2.4);busyGo=true;$('load').textContent='ქუთაისი იტვირთება…';$('load').hidden=false;setTimeout(()=>{try{cityStart();draw(performance.now(),0)}finally{$('load').hidden=true;busyGo=false;t0=performance.now()}},60);return}if(N){if(!host())return;if(N.P.size)return netGo();N.race=null}if(busyGo)return;busyGo=true;audio();$('load').textContent='ახალი გზა იქმნება…';$('load').hidden=false;setTimeout(()=>{try{start();draw(performance.now(),0)}finally{$('load').hidden=true;busyGo=false;t0=performance.now()}},50)}
+const freeT=id=>!!TOURS.find(t=>t.id==id)?.free;
+function goCity(){if(busyGo||S?.city&&mode=='play')return;busyGo=true;audio();$('net').hidden=$('save').hidden=true;$('load').textContent='ქუთაისი იტვირთება…';$('load').hidden=false;setTimeout(()=>{try{if(N?.race){for(const p of N.P.values())bare(p);N.race=null}if(S&&!S.city)bank();cfg.tour='kutaisi';save();cityStart();ranks();draw(performance.now(),0)}finally{$('load').hidden=true;busyGo=false;t0=performance.now()}},60)}
+function go(){if(N&&freeT(N.tour)){if(host())tell({k:'city'});return goCity()}if(!N&&tourOf().free)return goCity();if(N){if(!host())return;if(N.P.size)return netGo();N.race=null}if(busyGo)return;busyGo=true;audio();$('load').textContent='ახალი გზა იქმნება…';$('load').hidden=false;setTimeout(()=>{try{start();draw(performance.now(),0)}finally{$('load').hidden=true;busyGo=false;t0=performance.now()}},50)}
 function start(){audio();clearTimeout(bt);bt=0;for(const k in K)K[k]=0;const tour=tourOf();reroll(tour);build(tour);if(tr){tr=null;dress()}S=fresh();S.seed=tour.seed;S.cr=tour.cr;spawn();mode='play';place();snap=true;lifeUI();last='';show();say(tourOf().go+'!',1.4);document.activeElement?.blur()}
 function garage(){if(N?.race){if((mode=='play'||mode=='count')&&S)netFin(false);for(const p of N.P.values())bare(p);if(N.race.st=='load'&&!host())tell({k:'rdy',no:N.race.no});N.race=null;ranks()}if(S?.city)cityEnd();bank();mode='menu';S=null;objs.clear();meshes=[];snap=true;turn=0;coins.count=0;place();$('msg').classList.remove('on');ui();show('menu')}
-function pause(){if(N?.race){/* a shared race doesn't stop: only the window opens */if(mode!='play')return;for(const k in K)K[k]=0;if($('pause').hidden){show('pause');$('pT').textContent='მენიუ';$('pI').textContent='ონლაინ რბოლა არ ჩერდება. გარაჟში დაბრუნება რბოლიდან გასვლაა.';$('resume').focus({preventScroll:true})}else{show();document.activeElement?.blur()}return}
+function pause(){if(N?.race||N&&S?.city){/* a shared race doesn't stop: only the window opens */if(mode!='play')return;for(const k in K)K[k]=0;if($('pause').hidden){show('pause');$('pT').textContent='მენიუ';$('pI').textContent=S?.city?`ოთახი ${N.code}. შენი მეგობრები ისევ დადიან ქალაქში.`:'ონლაინ რბოლა არ ჩერდება. გარაჟში დაბრუნება რბოლიდან გასვლაა.';$('resume').focus({preventScroll:true})}else{show();document.activeElement?.blur()}return}
   $('pT').textContent='პაუზა';$('pI').textContent='გარაჟში დაბრუნებისას ნაგროვები ქულები შეგრჩება.';if(mode=='play'){mode='pause';for(const k in K)K[k]=0;show('pause');$('resume').focus({preventScroll:true})}else if(mode=='pause'){audio();mode='play';show();document.activeElement?.blur()}}
 
 /* ---------- driving model ----------
@@ -1078,8 +1081,8 @@ $('horn').addEventListener('pointerdown',e=>{e.preventDefault();honk()});$('turb
 $('start').onclick=$('again').onclick=go;$('resume').onclick=$('pau').onclick=pause;$('snd').onclick=()=>{setMute(!cfg.mute);$('snd').blur()};$('cam').onclick=()=>{nextCam();$('cam').blur()};
 $('next').onclick=()=>{const L=TOURS.filter(t=>!t.free);cfg.tour=L[(L.indexOf(tourOf())+1)%L.length].id;save();go()};
 document.querySelectorAll('[data-garage]').forEach(b=>b.onclick=garage);
-document.addEventListener('contextmenu',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
-const away=()=>{if(mode!='play')return;if(N?.race)for(const k in K)K[k]=0;else pause()};addEventListener('blur',away);document.addEventListener('visibilitychange',()=>{if(document.hidden)away()});
+document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
+const away=()=>{if(mode!='play')return;if(N?.race||N&&S?.city)for(const k in K)K[k]=0;else pause()};addEventListener('blur',away);document.addEventListener('visibilitychange',()=>{if(document.hidden)away()});
 
 /* ---------- free roam: the centre of Kutaisi ----------
    Streets, river, buildings and parks follow the real map (© OpenStreetMap contributors, ODbL). x runs east, z runs south, in metres */
@@ -1168,11 +1171,11 @@ function cityMake(){if(CT)return CT;const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXY
 const seenK=()=>{try{const a=JSON.parse(localStorage.getItem('gz-ku')||'[]');return Array.isArray(a)?a:[]}catch{return[]}};
 function cityStart(){audio();clearTimeout(bt);bt=0;for(const k in K)K[k]=0;const t=tourOf();if(!W||W.t!=t)build(t);if(tr){tr=null;dress()}const c=cityMake();W.g.visible=false;scene.add(c.g);S=fresh();Object.assign(S,{o:[],co:[],gr:[],city:1,x:0,pos:0,hd:0,md:0,cx:0,cz:0,npc:[],seen:new Set(seenK()),st:0,life:3,max:0,ch:2,free:0});
   /* start on Rustaveli avenue side of the central square, facing along the street */
-  const o={};c.street(140,-187,o,120);const s=o.s;S.cx=o.x;S.cz=o.z;S.hd=S.md=Math.atan2(s.dx,-s.dz);S.cx+=Math.cos(S.hd)*Math.min(2.4,s.w/2);S.cz+=Math.sin(S.hd)*Math.min(2.4,s.w/2);
+  const o={};c.street(140,-187,o,120);const s=o.s;S.cx=o.x;S.cz=o.z;S.hd=S.md=Math.atan2(s.dx,-s.dz);S.cx+=Math.cos(S.hd)*Math.min(2.4,s.w/2);S.cz+=Math.sin(S.hd)*Math.min(2.4,s.w/2);/* friends line up one behind another */if(N){const i=players().findIndex(p=>p.id==N.id);S.cx-=Math.sin(S.hd)*i*9;S.cz+=Math.cos(S.hd)*i*9}
   /* coins lie along the big streets */
   const r=rng(Math.random()*1e9|0);S.gold=[];for(const q of c.SG)if(q.l>34&&r()<(q.r.big?.75:.28)){const a=8+r()*(q.l-34),e=(r()<.5?-1:1)*q.w*.45*(q.r.one?0:1);for(let i=0;i<5;i++)S.gold.push([q.x+q.dx*(a+i*5)-q.dz*e,q.z+q.dz*(a+i*5)+q.dx*e])}
-  spawn();mode='play';place();snap=true;lifeUI();last='';show();$('stops').innerHTML='<span id="kst"></span>';say('ქუთაისი',1.6);document.activeElement?.blur()}
-function cityEnd(){if(CT?.g)scene.remove(CT.g);for(const n of S?.npc||[])scene.remove(n.m);W.g.visible=true}
+  spawn();mode='play';place();snap=true;lifeUI();last='';show();$('stops').innerHTML='<span id="kst"></span>';$('stops').style.height='auto';say('ქუთაისი',1.6);document.activeElement?.blur()}
+function cityEnd(){if(N){tell({k:'cx'});for(const p of N.P.values())bare(p)}if(CT?.g)scene.remove(CT.g);for(const n of S?.npc||[])scene.remove(n.m);W.g.visible=true;$('stops').style.height=''}
 const wrapA=a=>a-Math.round(a/(2*PI))*2*PI,cq={},cb_=[0,0];
 /* every wall is a line; the car is three circles along its length */
 function cityHit(d){const c=CT,L=(d.b[1]-d.b[0])/2-.75,R_=d.W/2+.08;let hx=0,hz=0,n=0,tq=0;const co=Math.cos(S.hd),si=Math.sin(S.hd);for(const e of[-L,0,L]){const px=S.cx+Math.sin(S.hd)*e,pz=S.cz-Math.cos(S.hd)*e,push=(x,z,m)=>{const dx=px-x,dz=pz-z,q=Math.hypot(dx,dz);if(q<m&&q>1e-4){const X=dx/q*(m-q),Z=dz/q*(m-q);hx+=X;hz+=Z;tq+=(X*co+Z*si)*e;n++}};
@@ -1205,7 +1208,7 @@ function cityStep(dt){const c=CT,d=carOf(),[sV,sA,,,sG,,sT,sB]=statsOf(d),vm=VM*
   /* pressing the pedals and going nowhere: after a few seconds the car is put back on the street */
   if((K.g||K.b)&&Math.hypot(S.cx-(S.lx??1e9),S.cz-(S.lz??1e9))<2.5){if((S.lt+=dt)>5){const q={};c.street(S.cx,S.cz,q,90);if(q.s){S.cx=q.x;S.cz=q.z;S.hd=S.md=Math.atan2(q.s.dx,-q.s.dz);S.v=0;S.r=0;S.gy=null;snap=true;say('ისევ გზაზე ხარ',1)}S.lt=0}}else{S.lx=S.cx;S.lz=S.cz;S.lt=0}
   S.v=cl(S.v+a*dt,-9,vm*1.3);S.ax=(S.v-v0)/dt;if(S.drift){S.dr+=Math.abs(slip)*S.v*dt*4.2;if(S.dr>25&&msgT<.2)say('დრიფტი '+num(S.dr),.35)}
-  S.cx+=Math.sin(S.md)*S.v*dt;S.cz-=Math.cos(S.md)*S.v*dt;S.psi=slip;S.phi=0;S.x=off?RH+1:0;cityHit(d);cityCars(dt);
+  S.cx+=Math.sin(S.md)*S.v*dt;S.cz-=Math.cos(S.md)*S.v*dt;S.psi=slip;S.phi=0;S.x=off?RH+1:0;cityHit(d);cityCars(dt);if(N)cityMates(d);
   for(const q of S.gold)if(!q[2]&&Math.abs(q[0]-S.cx)<2&&Math.abs(q[1]-S.cz)<2){q[2]=1;S.got++;S.pts+=20;S.chain=S.t-(S.ct||-9)<1.2?Math.min(S.chain+1,12):0;S.ct=S.t;tone('triangle',880*2**(S.chain/12),1320*2**(S.chain/12),.09,.16)}
   for(let i=0;i<SIGHT.length;i++){const q=SIGHT[i];if(!S.seen.has(i)&&Math.hypot(q[1]-S.cx,q[2]-S.cz)<q[3]){S.seen.add(i);store('gz-ku',[...S.seen]);S.pts+=500;say(q[0]+'! +500',2);tone('triangle',660,660,.2,.25);tone('triangle',990,990,.35,.25,.15);if(S.seen.size==SIGHT.length){S.pts+=5000;setTimeout(()=>S?.city&&say('მთელი ქუთაისი ნანახია! +5 000',3),2200)}}}
   const nm=o.d<3&&o.s?.r.name||'';if(nm!=S.nm&&nm){S.nm=nm;S.nmT=S.t}
@@ -1227,20 +1230,32 @@ function cityDraw(now,dt){const c=CT,d=carOf(),v=S.v,x=S.cx,z=S.cz,fx=Math.sin(S
   let n=0;for(const q of S.gold)if(!q[2]&&n<90&&Math.abs(q[0]-x)<110&&Math.abs(q[1]-z)<110){cM.compose(v1.set(q[0],c.hb(q[0],q[1])+1,q[1]),qt.setFromEuler(eu.set(0,now/420+q[0],0)),one);coins.setMatrixAt(n++,cM)}coins.count=n;coins.visible=n>0;coins.instanceMatrix.needsUpdate=true;
   if(!calm&&(S.slide||S.x&&v>12||K.b&&v>14)&&Math.random()<.8)for(const q of[-.75,.75]){v2.set(x-fx*1.6+Math.cos(S.hd)*q,S.gy+.2,z-fz*1.6+Math.sin(S.hd)*q);puff(v2,S.x?dustC:tw,1)}
   for(const f of puffs)if(f.visible){f.life-=dt*1.5;if(f.life<=0){f.visible=false;continue}f.position.addScaledVector(f.v,dt);f.scale.setScalar(f.s*(3.6-f.life*2.6));f.material.opacity=f.life*.42}
+  if(N)cityFriends(dt);
   $('red').style.opacity=flash>0?flash*1.6:0;film(scene,cam,EX.v,cl((v/VM-.75)*.09+(S.tb>0?.09:0),0,.16))}
 /* the round map shows the streets around; the ring points to the nearest place not visited yet */
 function cityMap(c){const M=CT,w=320,k=.62,cs=Math.cos(S.hd),sn=Math.sin(S.hd),to=(x,z)=>{const X=(x-S.cx)*k,Z=(z-S.cz)*k;return[160+X*cs+Z*sn,190-X*sn+Z*cs]};c.clearRect(0,0,w,w);c.save();c.beginPath();c.arc(160,160,156,0,7);c.clip();c.fillStyle='#0d1013d8';c.fillRect(0,0,w,w);c.lineCap='round';
   c.strokeStyle='#2f6f92';for(let i=0;i<KU.v.length-1;i++){const a=KU.v[i],b=KU.v[i+1];if(Math.abs(a[0]-S.cx)>420||Math.abs(a[1]-S.cz)>420)continue;c.lineWidth=(a[2]+b[2])*k;c.beginPath();c.moveTo(...to(a[0],a[1]));c.lineTo(...to(b[0],b[1]));c.stroke()}
   for(const big of[0,1]){c.strokeStyle=big?'#d7dadd':'#7d848b';c.lineWidth=big?8:4.5;c.beginPath();M.near(M.cells,S.cx,S.cz,290,s=>{if(!!s.r.big!=!!big)return;c.moveTo(...to(s.x,s.z));c.lineTo(...to(s.x+s.dx*s.l,s.z+s.dz*s.l))});c.stroke()}
   for(const q of S.npc)if(q.m.visible){c.fillStyle='#ff4a22';c.beginPath();c.arc(...to(q.x,q.z),4.5,0,7);c.fill()}
+  if(N)for(const p of N.P.values()){const q=p.q;if(!q||!p.car||p.lost)continue;let[X,Y]=to(q.x,q.z);const a=Math.atan2(Y-190,X-160),f=Math.hypot(X-160,Y-160)>142;if(f){X=160+Math.cos(a)*142;Y=160+Math.sin(a)*142}c.fillStyle=p.dot;c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(X,Y,f?7:9,0,7);c.fill();c.stroke()}
   let b=null,m=1e9;SIGHT.forEach((q,i)=>{if(S.seen.has(i))return;const d=Math.hypot(q[1]-S.cx,q[2]-S.cz),[X,Y]=to(q[1],q[2]);if(d<m){m=d;b=q}if(Math.hypot(X-160,Y-160)<150){c.fillStyle='#ffc93c';c.beginPath();c.arc(X,Y,8,0,7);c.fill()}});c.fillStyle='#fff';c.beginPath();c.moveTo(160,175);c.lineTo(171,202);c.lineTo(160,196);c.lineTo(149,202);c.fill();c.restore();
   if(b){const[X,Y]=to(b[1],b[2]),a=Math.atan2(Y-190,X-160);c.fillStyle='#ffc93c';c.save();c.translate(160+Math.cos(a)*140,160+Math.sin(a)*140);c.rotate(a);c.beginPath();c.moveTo(16,0);c.lineTo(-9,-12);c.lineTo(-9,12);c.fill();c.restore()}
   c.strokeStyle='#ffffff66';c.lineWidth=3;c.beginPath();c.arc(160,160,156,0,7);c.stroke();return b&&[b[0],m]}
 
+/* friends in the city: carried forward from their last word, like in a race, but on the open map */
+function cityHear(p,m){const[,x,z,v,hd,md,str,fl]=m,n=performance.now();p.city=n;if(!S?.city)return;if(!p.car)bodyOf(p);
+  p.cb={at:n,x:fin(x,-1500,1500),z:fin(z,-1500,1500),v:fin(v,-20,120),hd:fin(hd,-1e4,1e4),md:fin(md,-1e4,1e4),str:fin(str,-1,1),b:fl&1};if(fl&4&&!(p.hk>n)){p.hk=n+700;if(Math.hypot(p.cb.x-S.cx,p.cb.z-S.cz)<130)tone('square',370,366,.35,.1)}}
+function cityFriends(dt){const n=performance.now(),c=CT;for(const p of N.P.values()){const b=p.cb,g=p.car;if(!g||!b)continue;const old=(n-b.at)/1000;p.lost=old>6;const age=cl(old+Math.min(p.rtt/2,.25),0,.8),X=b.x+Math.sin(b.md)*b.v*age,Z=b.z-Math.cos(b.md)*b.v*age;let q=p.q;if(!q||Math.hypot(q.x-X,q.z-Z)>30)q=p.q={x:X,z:Z,hd:b.hd,str:0,w:0,y:null};
+    const e=1-Math.exp(-dt*9);if(old<.8){q.x+=Math.sin(b.md)*b.v*dt;q.z-=Math.cos(b.md)*b.v*dt}q.x=lerp(q.x,X,e);q.z=lerp(q.z,Z,e);q.hd+=wrapA(b.hd-q.hd)*e;q.str=lerp(q.str,b.str,e);
+    const ds=Math.hypot(q.x-S.cx,q.z-S.cz);g.visible=!p.lost&&ds<600;p.tag.visible=!p.lost&&ds<900;if(p.lost)continue;const fx=Math.sin(q.hd),fz=-Math.cos(q.hd),y=c.hb(q.x,q.z)+.17,sl=(c.hb(q.x+fx*2,q.z+fz*2)-c.hb(q.x-fx*2,q.z-fz*2))/4;q.y=q.y==null?y:lerp(q.y,y,1-Math.exp(-dt*20));
+    g.position.set(q.x,q.y,q.z);g.rotation.set(0,0,0);g.rotateY(-q.hd);g.rotateX(Math.atan(sl));g.body.rotation.z=cl(-q.str*b.v*.0007,-.05,.05);q.w-=b.v*dt/p.kind.wr;for(const[a,w,f]of g.w){w.rotation.x=q.w;a.rotation.y=f?-q.str*.35:0}b.b?p.tl.color.setRGB(9,.4,.2):p.tl.color.setRGB(.5,.02,.012);
+    const h=p.kind.k[1][1]*1.08+.95,z=cl(g.position.distanceTo(cam.position)/9,1.1,14);p.tag.position.set(q.x,q.y+h+z*.12,q.z);p.tag.scale.set(3.1*z,.68*z,1);p.tag.material.opacity=ds>300?.6:1}}
+/* touching a friend's car pushes only one's own car aside; the friend's screen does the same for theirs */
+function cityMates(d){if(S.t<4)return;for(const p of N.P.values()){const q=p.q;if(!q||!p.car||p.lost)continue;const dx=S.cx-q.x,dz=S.cz-q.z,ds=Math.hypot(dx,dz);if(ds>2.3||ds<.05)continue;const nx=dx/ds,nz=dz/ds,vx=Math.sin(S.md)*S.v-Math.sin(p.cb.md)*p.cb.v,vz=-Math.cos(S.md)*S.v+Math.cos(p.cb.md)*p.cb.v,vn=-(vx*nx+vz*nz);S.cx+=nx*(2.3-ds)*.5;S.cz+=nz*(2.3-ds)*.5;if(vn>1.5&&!(S.mt>S.t)){S.mt=S.t+.5;const f=cl(vn/25,0,1);S.v*=1-.4*Math.max(.2,f);bang(.2+.6*f);shake=Math.max(shake,.4*f);jolt(-2*f,f,0)}}}
 /* ---------- online: 2 to 4 friends in a room ----------
    The server only introduces the players. After that everything, a new race included, goes straight from one to another,
    so starting again costs the server nothing. A pair that can't reach each other is served through the room's open connection. */
-const NETURL=self.GZNET||'wss://gzebze-rooms.temokotorashvili.workers.dev',NETOK=location.protocol=='game:'||location.hostname=='game.invalid'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const NETURL=self.GZNET||'wss://gzebze-rooms.temokotorashvili.workers.dev',NETOK=location.protocol=='game:'||location.hostname=='game.invalid'||location.hostname=='gzebze-rooms.temokotorashvili.workers.dev'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rid=(n,a='abcdefghijklmnopqrstuvwxyz0123456789')=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>a[v%a.length]).join('');
 const DOTC=['#3db5ff','#4dff88','#ff8ad8'],esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),fin=(v,a,b,d=0)=>Number.isFinite(+v)?cl(+v,a,b):d;
 const myName=()=>(cfg.name||'').trim().slice(0,12)||'მძღოლი';
@@ -1248,7 +1263,7 @@ const myLook=()=>({n:myName(),car:cfg.car,col:colOf(CARS.find(c=>c.id==cfg.car))
 /* nothing from outside is taken as it comes */
 function lookOf(d){d=d&&typeof d=='object'?d:{};const o={n:String(d.n??'').slice(0,12)||'მძღოლი',car:CARS.some(c=>c.id==d.car)?d.car:'classic',plate:String(d.plate??'').slice(0,8)};o.col=/^#[0-9a-f]{6}$/i.test(d.col)?d.col:CARS.find(c=>c.id==o.car).c;for(const k in OPT)o[k]=Math.floor(fin(d[k],0,OPT[k].length/2-1));return o}
 const NM=t=>{$('nst').textContent=t||''};
-function netOpen(make,code,back){const n=N&&back?N:{id:rid(10),key:rid(16),code,j:0,P:new Map(),race:null,tour:tourOf().free?'mestia':cfg.tour,tries:0};N=n;n.up=false;
+function netOpen(make,code,back){const n=N&&back?N:{id:rid(10),key:rid(16),code,j:0,P:new Map(),race:null,tour:cfg.tour,tries:0};N=n;n.up=false;
   const q=new URLSearchParams({id:n.id,key:n.key});if(make)q.set('new','1');if(back){q.set('back','1');q.set('j',n.j)}
   let ws;try{ws=new WebSocket(NETURL+'/'+n.code+'?'+q)}catch{NM('სერვერთან დაკავშირება ვერ მოხერხდა.');N=null;netUi();return}
   n.ws=ws;if(!back)NM('უკავშირდება…');
@@ -1281,20 +1296,22 @@ function send(p,m,fast){const s=JSON.stringify(m);if(direct(p)){const c=fast&&p.
 function tell(m,fast){if(!N)return;const v=[];for(const p of N.P.values())if(direct(p))send(p,m,fast);else if(p.via)v.push(p.id);if(v.length)toRoom('via',v,m)}
 const hello=p=>{send(p,{k:'me',d:myLook()});send(p,{k:'q',t:performance.now()});if(host())send(p,{k:'tour',t:N.tour})};
 const players=()=>[{id:N.id,j:N.j},...N.P.values()].sort((a,b)=>a.j-b.j||(a.id<b.id?-1:1)),host=()=>!!N&&players()[0].id==N.id;
-function netLeave(){if(!N)return;const n=N;tell({k:'bye'});n.dead=1;clearInterval(n.beat);for(const p of n.P.values()){const c=p.pc;setTimeout(()=>{try{c?.close()}catch{}},300);bare(p)}N=null;try{n.ws.close()}catch{}if(n.race&&mode!='menu')garage();netUi()}
+function netLeave(){if(!N)return;const n=N;tell({k:'bye'});n.dead=1;clearInterval(n.beat);for(const p of n.P.values()){const c=p.pc;setTimeout(()=>{try{c?.close()}catch{}},300);bare(p)}N=null;try{n.ws.close()}catch{}if(n.race&&mode!='menu')garage();netUi();ranks()}
 function hear(p,m){if(!N||!m)return;p.last=performance.now();if(m.k=='bye')return drop(p.id);
-  if(Array.isArray(m)){const r=N.race;if(!r||m[0]!=r.no||!p.car)return;const[,t,s,x,v,vx,psi,str,fl,up]=m;const a=fin(t,0,3600);if(p.buf&&a<=p.buf.t)return;
+  if(Array.isArray(m)){if(m[0]=='c')return cityHear(p,m);const r=N.race;if(!r||m[0]!=r.no||!p.car)return;const[,t,s,x,v,vx,psi,str,fl,up]=m;const a=fin(t,0,3600);if(p.buf&&a<=p.buf.t)return;
     p.buf={t:a,at:performance.now(),s:fin(s,-50,W.L+300),x:fin(x,-16,16),v:fin(v,0,120),vx:fin(vx,-40,40),psi:fin(psi,-1.4,1.4),str:fin(str,-1,1),b:fl&1,nit:fl&2,up:fin(up,0,30)};if(fl&4&&!(p.hk>performance.now())){p.hk=performance.now()+700;if(S&&Math.abs(p.buf.s-S.pos)<130)tone('square',370,366,.35,.1)}return}
   if(m.k=='me'){p.look=lookOf(m.d);if(p.car)bodyOf(p);netUi()}
   else if(m.k=='q')send(p,{k:'a',t:m.t});else if(m.k=='a')p.rtt=cl((performance.now()-m.t)/1000,0,1.5);
-  else if(m.k=='tour'){if(TOURS.some(t=>t.id==m.t&&!t.free)&&players()[0].id==p.id){N.tour=m.t;netUi()}}
+  else if(m.k=='tour'){if(TOURS.some(t=>t.id==m.t)&&players()[0].id==p.id){N.tour=m.t;netUi()}}
+  else if(m.k=='city'){if(players()[0].id==p.id&&!(S?.city)&&(mode=='menu'||mode=='won'||mode=='lost'))goCity()}
+  else if(m.k=='cx'){p.city=0;p.cb=p.q=null;bare(p);netUi();ranks()}
   else if(m.k=='go'){if(players()[0].id==p.id)netLoad(m)}
   else if(m.k=='rdy'){if(N.race&&m.no==N.race.no){N.race.rdy.add(p.id);allReady()}}
   else if(m.k=='cd'){if(N.race&&m.no==N.race.no&&N.race.st=='load')countdown(0)}
   else if(m.k=='fin'){const r=N.race;if(r&&m.no==r.no){r.fin.set(p.id,{n:p.look.n,out:m.w?0:1,t:fin(m.t,0,3600),s:fin(m.s,0,1e5)});if(m.w&&mode=='play')say(p.look.n+' ფინიშზეა!',1.2);ranks()}}}
 /* the host lays the road, everyone builds the same one, and the lights go when all are ready */
 function netGo(){if(!host()||busyGo)return;const t=TOURS.find(q=>q.id==N.tour);reroll(t);const m={k:'go',no:(N.no=(N.no||0)+1)+'-'+N.id,tour:t.id,seed:t.seed,cr:t.cr,os:1+Math.random()*1e9|0,ids:players().map(p=>p.id)};tell(m);netLoad(m)}
-function netLoad(m){const t=TOURS.find(q=>q.id==m.tour&&!q.free);if(!t||!Array.isArray(m.cr)||!Array.isArray(m.ids)||!m.ids.includes(N.id))return;audio();clearTimeout(bt);bt=0;$('net').hidden=$('save').hidden=true;
+function netLoad(m){const t=TOURS.find(q=>q.id==m.tour&&!q.free);if(!t||!Array.isArray(m.cr)||!Array.isArray(m.ids)||!m.ids.includes(N.id))return;audio();clearTimeout(bt);bt=0;$('net').hidden=$('save').hidden=true;if(S?.city){bank();cityEnd();S=null;mode='menu'}
   const r=N.race={no:String(m.no),st:'load',fin:new Map(),rdy:new Set(),ids:m.ids.slice(0,4).map(String),t0:0,sent:0};N.no=Math.max(N.no||0,parseInt(m.no)||0);busyGo=true;$('load').textContent='საერთო გზა იქმნება…';$('load').hidden=false;
   setTimeout(()=>{if(!N||N.race!=r){busyGo=false;$('load').hidden=true;return}try{for(const k in K)K[k]=0;cfg.tour=t.id;t.seed=fin(m.seed,1,1e5,1)|0;t.cr=m.cr.slice(0,4).map(v=>fin(v,.05,.95,.5));build(t);if(tr){tr=null;dress()}S=fresh(m.os|0,true);S.seed=t.seed;S.cr=t.cr;S.x=LANE[[2,1,3,0][Math.max(0,r.ids.indexOf(N.id))]];spawn();
       for(const p of N.P.values()){p.buf=null;p.d=null;if(r.ids.includes(p.id)){bodyOf(p);p.x0=LANE[[2,1,3,0][r.ids.indexOf(p.id)]]}else bare(p)}
@@ -1309,7 +1326,7 @@ function bare(p){if(!p.car)return;scene.remove(p.car,p.tag);const own=new Set([.
 function bodyOf(p){bare(p);const L=p.look,d=CARS.find(c=>c.id==L.car),o={col:L.col};for(const k of['rim','dec','roof','sp','neon'])o[k]=OPT[k][L[k]*2+1];const g=p.car=carGroup(d,o);g.scale.setScalar(1.08);p.kind=d;
   const tl=MAT.t.clone(),pt=tex(canv(256,64,q=>{q.fillStyle='#f8f8f4';q.fillRect(0,0,256,64);q.fillStyle='#1c4fa0';q.fillRect(0,0,30,64);q.fillStyle='#14181d';q.font='800 44px "Noto Sans Georgian",FreeSans,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(L.plate||' ',143,35,215)}),1,0),pm=plateMat.clone();pm.map=pm.emissiveMap=pt;p.tl=tl;
   for(const m of g.body.children){if(m.name=='t')m.material=tl;if(m.name=='p')m.material=pm}
-  const i=Math.max(0,N.race?N.race.ids.filter(q=>q!=N.id).indexOf(p.id):0);p.dot=DOTC[i]||DOTC[0];
+  const i=Math.max(0,(N.race?N.race.ids.filter(q=>q!=N.id):[...N.P.keys()].sort()).indexOf(p.id));p.q=null;p.dot=DOTC[i]||DOTC[0];
   const nt=tex(canv(512,112,q=>{q.font='800 54px "Noto Sans Georgian",FreeSans,sans-serif';q.textAlign='center';q.textBaseline='middle';const w=Math.min(470,q.measureText(L.n).width+56);q.fillStyle='#0b0d10b8';q.beginPath();q.roundRect(256-w/2,10,w,84,14);q.fill();q.fillStyle=p.dot;q.fillRect(256-w/2+14,86,w-28,5);q.fillStyle='#fff';q.fillText(L.n,256,51,440)}),1,0);
   const sm=new T3.SpriteMaterial({map:nt,transparent:true,depthWrite:false,fog:false});p.tag=new T3.Sprite(sm);p.tag.scale.set(3.6,.79,1);p.own=[tl,pm,sm];g.traverse(q=>{if(q.material?.blending==T3.AdditiveBlending)p.own.push(q.material)});scene.add(g,p.tag)}
 /* where each friend is right now: the last word from them, carried forward by their speed and eased in */
@@ -1318,31 +1335,32 @@ function friends(now,dt){for(const p of N.P.values()){if(!p.car)continue;const b
     const ds=D.s-S.pos,near=ds>-140&&ds<650,inMe=Math.abs(ds)<3&&Math.abs(D.x-S.x)<1.5;g.visible=near&&!p.lost&&!inMe;p.tag.visible=g.visible;if(!g.visible)continue;
     W.at(D.s,D.x,q3);g.position.set(q3.x,q3.y+.04+D.up,q3.z);g.rotation.set(0,0,0);g.rotateY(-q3.h-D.psi);g.rotateX(Math.atan(q3.sl*Math.cos(D.psi)));g.body.rotation.z=cl(-D.str*D.v*.0007,-.05,.05);D.w-=D.v*dt/p.kind.wr;for(const[a,w,f]of g.w){w.rotation.x=D.w;a.rotation.y=f?-D.str*.25:0}
     b?.b?p.tl.color.setRGB(9,.4,.2):W.t.night?p.tl.color.setRGB(2.2,.08,.04):p.tl.color.setRGB(.5,.02,.012);
-    const h=p.kind.k[1][1]*1.08+.95,z=cl(g.position.distanceTo(cam.position)/16,.75,5);p.tag.position.set(q3.x,q3.y+h+D.up+z*.12,q3.z);p.tag.scale.set(3.1*z,.68*z,1);p.tag.material.opacity=ds>420?.5:1}}
+    const h=p.kind.k[1][1]*1.08+.95,z=cl(g.position.distanceTo(cam.position)/9,1.1,9);p.tag.position.set(q3.x,q3.y+h+D.up+z*.12,q3.z);p.tag.scale.set(3.1*z,.68*z,1);p.tag.material.opacity=ds>420?.5:1}}
 let hkd=0;
-function netTick(){const r=N?.race;if(!r||r.st!='run'||!S)return;const now=performance.now(),relay=[...N.P.values()].some(p=>p.via&&!direct(p)),stop=mode!='play'&&r.fin.has(N.id);
+function cityTick(){const now=performance.now(),relay=[...N.P.values()].some(p=>p.via&&!direct(p)),still=Math.abs(S.v)<.2&&!hkd;if(now-(S.sent||0)<(still?1200:relay?166:66))return;S.sent=now;const f=(v,k=100)=>Math.round(v*k)/k;if(N.P.size)tell(['c',f(S.cx),f(S.cz),f(S.v),f(wrapA(S.hd)),f(wrapA(S.md)),f(S.str),(K.b&&S.v>0?1:0)|(hkd?4:0)],1);hkd=0;if(now-(S.rk||0)>400){S.rk=now;ranks()}}
+function netTick(){if(S?.city&&mode=='play')return cityTick();const r=N?.race;if(!r||r.st!='run'||!S)return;const now=performance.now(),relay=[...N.P.values()].some(p=>p.via&&!direct(p)),stop=mode!='play'&&r.fin.has(N.id);
   if(now-r.sent<(relay?166:66)||stop&&S.v<.5&&now-r.sent<1500)return;r.sent=now;const f=(v,k=100)=>Math.round(v*k)/k,up=S.Y==null?0:Math.max(0,S.Y-pc_.y);
   tell([r.no,f(clock(),1000),f(S.pos),f(S.x),f(S.v),f(S.vx),f(S.psi),f(S.str),(K.b?1:0)|(S.tb>0?2:0)|(hkd?4:0),f(up)],1);hkd=0;if(now-(r.rk||0)>300){r.rk=now;ranks()}}
 const order=()=>{const r=N.race,L=r.ids.map(id=>{const me=id==N.id,p=N.P.get(id),f=r.fin.get(id);return{id,me,n:me?myName():p?.look.n||f?.n||'მძღოლი',s:me?S?.pos||0:p?.d?.s||0,f,dot:me?'#fff':p?.dot||'#888'}});const k=a=>a.f?a.f.out?2:0:1;return L.sort((a,b)=>k(a)-k(b)||(k(a)==0?a.f.t-b.f.t:b.s-a.s))};
-function ranks(){const r=N?.race,el=$('rk');if(!r||mode=='menu'){el.innerHTML='';return}const o=order();el.innerHTML=o.map((q,i)=>`<li class="${q.me?'me':''}"><i style="background:${q.dot}"></i><b>${i+1}</b><span>${esc(q.n)}</span><em>${q.f?q.f.gone?'გავიდა':q.f.out?'ვერ ჩავიდა':fmt(q.f.t)+'.'+(q.f.t*10%10|0):q.me?'':(d=>(d>0?'+':'−')+Math.abs(d).toFixed(0)+' მ')(q.s-(S?.pos||0))}</em></li>`).join('');
+function ranks(){const r=N?.race,el=$('rk');if(!r&&N&&S?.city){el.innerHTML=[...N.P.values()].map(p=>{const q=p.car&&!p.lost?p.q||p.cb:null;return`<li><i style="background:${q?p.dot:'#777'}"></i><span>${esc(p.look.n)}</span><em>${q?Math.round(Math.hypot(q.x-S.cx,q.z-S.cz)/10)*10+' მ':'გარაჟში'}</em></li>`}).join('');return}if(!r||mode=='menu'){el.innerHTML='';return}const o=order();el.innerHTML=o.map((q,i)=>`<li class="${q.me?'me':''}"><i style="background:${q.dot}"></i><b>${i+1}</b><span>${esc(q.n)}</span><em>${q.f?q.f.gone?'გავიდა':q.f.out?'ვერ ჩავიდა':fmt(q.f.t)+'.'+(q.f.t*10%10|0):q.me?'':(d=>(d>0?'+':'−')+Math.abs(d).toFixed(0)+' მ')(q.s-(S?.pos||0))}</em></li>`).join('');
   if(!$('end').hidden){$('goals').innerHTML='';$('goals').append(...[...el.children].map(e=>e.cloneNode(true)));const all=o.every(q=>q.f),h=host();$('again').disabled=!h||!all&&performance.now()-r.t0-(r.fin.get(N.id)?.t||0)*1000<30000;$('again').textContent=h?(all?'ახალი რბოლა':$('again').disabled?'სხვები ჯერ გზაში არიან':'ახალი რბოლა'):'მასპინძელი დაიწყებს'}}
 function netFin(win){const r=N.race;r.fin.set(N.id,{t:clock(),out:win?0:1,n:myName()});tell({k:'fin',no:r.no,w:win?1:0,t:clock(),s:S.pos})}
 /* the room window */
 function netUi(){const on=!!N&&(N.up||!!N.j);$('nA').hidden=on;$('nB').hidden=!on;$('onl').hidden=!NETOK;$('onl').textContent=on?'ოთახი '+N.code+' · '+(N.P.size+1):'ონლაინ';$('onl').classList.toggle('y',on);
-  const g=on&&!host();$('start').disabled=g;$('start').textContent=on?(g?'მასპინძელი დაიწყებს':'რბოლის დაწყება'):'სტარტი';if(!on)return;const L=players();$('nC').textContent=N.code;
-  $('nL').innerHTML=L.map((p,i)=>{const me=p.id==N.id,l=me?myLook():p.look,q=N.P.get(p.id);return`<li><i style="background:${esc(l.col)}"></i><span>${esc(l.n)}${me?' (შენ)':''}</span><em>${CARS.find(c=>c.id==l.car).n}${i?'':', მასპინძელი'}${q&&!direct(q)&&!q.via?', უკავშირდება…':''}</em></li>`}).join('');
-  const t=TOURS.find(q=>q.id==N.tour);$('nT').textContent=`ტური: ${t.from} – ${t.to}. `+(host()?'შეცვლა გარაჟში შეგიძლია.':'ტურს მასპინძელი ირჩევს.');$('nG').disabled=!host()||!N.P.size;$('nG').textContent=!host()?'მასპინძელი დაიწყებს':N.P.size?'რბოლის დაწყება':'ველოდებით მეგობარს'}
-function netLook(){if(!N)return;if(host()&&N.tour!=cfg.tour&&!tourOf().free){N.tour=cfg.tour;tell({k:'tour',t:N.tour})}const s=JSON.stringify(myLook());if(s!=N.lk){N.lk=s;tell({k:'me',d:JSON.parse(s)})}netUi()}
+  const fr=on&&freeT(N.tour),g=on&&!host()&&!fr;$('start').disabled=g;$('start').textContent=on?(fr?'ქუთაისში შესვლა':g?'მასპინძელი დაიწყებს':'რბოლის დაწყება'):'სტარტი';if(!on)return;const L=players();$('nC').textContent=N.code;
+  $('nL').innerHTML=L.map((p,i)=>{const me=p.id==N.id,l=me?myLook():p.look,q=N.P.get(p.id);return`<li><i style="background:${esc(l.col)}"></i><span>${esc(l.n)}${me?' (შენ)':''}</span><em>${CARS.find(c=>c.id==l.car).n}${i?'':', მასპინძელი'}${q&&!direct(q)&&!q.via?', უკავშირდება…':q&&performance.now()-(q.city||-1e9)<4000?', ქუთაისშია':''}</em></li>`}).join('');
+  const t=TOURS.find(q=>q.id==N.tour);$('nT').textContent=(fr?'ქუთაისის თავისუფალი რუკა: შესვლა და გასვლა ნებისმიერ დროს შეიძლება. ':`ტური: ${t.from} – ${t.to}. `)+(host()?'რუკის შეცვლა გარაჟში შეგიძლია.':'რუკას მასპინძელი ირჩევს.');$('nG').disabled=!fr&&(!host()||!N.P.size);$('nG').textContent=fr?'ქუთაისში შესვლა':!host()?'მასპინძელი დაიწყებს':N.P.size?'რბოლის დაწყება':'ველოდებით მეგობარს'}
+function netLook(){if(!N)return;if(host()&&N.tour!=cfg.tour) {N.tour=cfg.tour;tell({k:'tour',t:N.tour})}const s=JSON.stringify(myLook());if(s!=N.lk){N.lk=s;tell({k:'me',d:JSON.parse(s)})}netUi()}
 $('onl').onclick=()=>{$('nN').value=cfg.name||'';NM('');netUi();$('net').hidden=false;(N?$('nG'):$('nN')).focus()};
 const nameIn=()=>{cfg.name=$('nN').value.trim().slice(0,12);save()};$('nN').onchange=nameIn;$('nI').oninput=()=>{$('nI').value=$('nI').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
 $('nM').onclick=()=>{nameIn();audio();netOpen(1,rid(5,ABC))};$('nJ').onclick=()=>{nameIn();audio();const c=$('nI').value;if(!/^[A-HJ-NP-Z2-9]{5}$/.test(c))return NM('კოდი ხუთი ნიშნისგან შედგება.');netOpen(0,c)};
-$('nI').onkeydown=e=>{if(e.key=='Enter')$('nJ').click()};$('nG').onclick=netGo;$('nX').onclick=$('nZ').onclick=()=>{$('net').hidden=true;$('onl').focus()};$('nE').onclick=()=>{netLeave();NM('ოთახიდან გამოხვედი.')};
+$('nI').onkeydown=e=>{if(e.key=='Enter')$('nJ').click()};$('nG').onclick=go;$('nX').onclick=$('nZ').onclick=()=>{$('net').hidden=true;$('onl').focus()};$('nE').onclick=()=>{netLeave();NM('ოთახიდან გამოხვედი.')};
 $('nK').onclick=async()=>{let k=true;try{await navigator.clipboard.writeText(N.code)}catch{k=false}NM(k?'კოდი დაკოპირდა.':'კოდი: '+N.code)};
 addEventListener('pagehide',()=>{if(N){tell({k:'bye'});N.dead=1;try{N.ws.close()}catch{}}});netUi();
 
 let t0=0,slow=.012,auto=true;
 /*TEST*/
-function frame(now){/* a frame can carry a stamp from before a slow load, so time never runs backwards */const raw=Math.max(0,(now-t0)/1000||0),dt=Math.min(N?.race?.25:.05,raw);if(now>t0)t0=now;
+function frame(now){/* a frame can carry a stamp from before a slow load, so time never runs backwards */const raw=Math.max(0,(now-t0)/1000||0),dt=Math.min(N&&(N.race||S?.city)?.25:.05,raw);if(now>t0)t0=now;
   const n=Math.ceil(dt/.017);for(let i=0;i<n;i++)step(dt/n);
   if(mode!='pause')draw(now,dt);
   if(mode=='play')hud();if(N)netTick();

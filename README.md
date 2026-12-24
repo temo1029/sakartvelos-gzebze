@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Windows 10 და 11 (64-ბიტიანი) | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Windows.exe) | 98 MB |
 | Android 7 ან უფრო ახალი | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Android.apk) | 0,5 MB |
+| iPhone და iPad | [გახსენი Safari-ში](https://gzebze-rooms.temokotorashvili.workers.dev) | დაყენება არ სჭირდება |
 | Linux (64-ბიტიანი) | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Linux.AppImage) | 95 MB |
 
 ### Windows
@@ -21,6 +22,12 @@
 1. ტელეფონში ჩამოტვირთე `Sakartvelos-Gzebze-Android.apk` და გახსენი.
 2. თუ ტელეფონმა გკითხა, ბრაუზერს მიეცი უცნობი აპების დაყენების უფლება.
 3. დაბრუნდი უკან და დააჭირე დაყენებას.
+
+### iPhone და iPad
+
+1. Safari-ში გახსენი [gzebze-rooms.temokotorashvili.workers.dev](https://gzebze-rooms.temokotorashvili.workers.dev).
+2. დააჭირე გაზიარების ღილაკს და აირჩიე **Add to Home Screen**.
+3. თამაში მთავარი ეკრანიდან გახსენი. პროგრესი იქ ინახება, ამიტომ ყოველთვის იქიდან ითამაშე.
 
 ### Linux
 
@@ -52,6 +59,10 @@ chmod +x Sakartvelos-Gzebze-Linux.AppImage
 | F11 | სრული ეკრანი (კომპიუტერზე) |
 
 ტელეფონზე ღილაკები ეკრანზეა.
+
+## ონლაინ თამაში
+
+გარაჟში დააჭირე „ონლაინს“. ერთი ქმნის ოთახს და კოდს დანარჩენებს უგზავნის. ოთახში ოთხამდე მოთამაშე ეტევა. ერთად შეიძლება როგორც რბოლა, ისე ქუთაისში თავისუფლად სიარული.
 
 ## პროგრესი
 
