@@ -73,7 +73,7 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
 #keys kbd{font:700 13px/1.6 "Noto Sans Georgian",sans-serif;color:#fff;border:1px solid #ffffff55;padding:0 6px;margin-inline:0 3px}
 @media(max-width:760px){#top{flex-wrap:wrap;gap:4px 12px;padding:12px 16px}#top h1{font-size:19px}#tabs{order:3;width:100%}#tabs button{flex:auto;padding:0 3px;font-size:14px}#wal{font-size:17px}#svb{padding:0 6px}#mid{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:8px}#info h2{font-size:31px}#info p{font-size:14.500px}#bars{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:13px}.bar{grid-template-columns:5.2em minmax(0,1fr);gap:6px}.cd{width:148px;height:98px}#keys{display:none}#foot{padding:2px 24px 18px}#foot .go{flex:1;padding-inline:10px;font-size:19px}}
 @media(max-height:560px){#info p,#keys{display:none}.cd{height:78px}#info h2{font-size:28px}#top{padding-block:6px}#foot{padding-bottom:10px}#cats{padding-top:2px}}
-#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:var(--bg);font-weight:800;font-style:italic;font-stretch:76%;font-size:24px}
+#load small{display:block;margin-top:8px;font-size:15px;font-weight:500;font-style:normal;color:var(--m)}#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:var(--bg);font-weight:800;font-style:italic;font-stretch:76%;font-size:24px}
 </style>
 <div id="menu" hidden>
   <div id="top"><h1 class="it">საქართველოს გზებზე</h1>
@@ -155,7 +155,7 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
   <ul id="goals"></ul><p id="eW"></p>
   <div class="row"><button class="go" id="again">თავიდან</button><button class="go alt" id="next">შემდეგი ტური</button><button class="go alt" data-garage>გარაჟი</button></div>
 </div></div>
-<div id="load">იტვირთება…</div>
+<div id="load"><span>იტვირთება…<small>პირველად შეიძლება 20 წამამდე გაგრძელდეს</small></span></div>
 <script>
 /* plain old JavaScript: says what went wrong even where the game itself can't run */
 window.onerror=function(m){var l=document.getElementById('load');if(l&&!l.hidden&&l.textContent.indexOf('3D')<0)l.textContent='თამაში ვერ ჩაირთო. განაახლე ბრაუზერი ან სცადე სხვა. ('+String(m).slice(0,120)+')'};
