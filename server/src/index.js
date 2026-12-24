@@ -3,7 +3,7 @@
 import { DurableObject } from 'cloudflare:workers';
 
 const MAX = 4, CODE = /^[A-HJ-NP-Z2-9]{5}$/, ID = /^[a-z0-9]{10}$/, KEY = /^[a-z0-9]{16}$/;
-const ORIGINS = /^(game:\/\/app|https:\/\/game\.invalid|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
+const ORIGINS = /^(game:\/\/app|https:\/\/game\.invalid|https:\/\/gzebze-rooms\.temokotorashvili\.workers\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 
 export default {
   async fetch(req, env) {
