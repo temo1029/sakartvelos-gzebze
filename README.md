@@ -7,7 +7,7 @@
 | სისტემა | ფაილი | ზომა |
 | --- | --- | --- |
 | Windows 10 და 11 (64-ბიტიანი) | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Windows.exe) | 98 MB |
-| Android 7 ან უფრო ახალი | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Android.apk) | 0,5 MB |
+| Android 7 ან უფრო ახალი | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Android.apk) | 0,8 MB |
 | iPhone და iPad | [გახსენი Safari-ში](https://gzebze-rooms.temokotorashvili.workers.dev) | დაყენება არ სჭირდება |
 | Linux (64-ბიტიანი) | [ჩამოტვირთვა](https://github.com/temo1029/sakartvelos-gzebze/raw/downloads/Sakartvelos-Gzebze-Linux.AppImage) | 95 MB |
 
