@@ -1,6 +1,6 @@
 # საქართველოს გზებზე
 
-3D სამანქანო თამაში: ექვსი მანქანა, ტიუნინგი, გაძლიერება და ხუთი ტური საქართველოს ქალაქებს შორის. მუშაობს ინტერნეტის გარეშე Windows-ზე, Linux-სა და Android-ზე.
+3D სამანქანო თამაში: თექვსმეტი მანქანა, ტიუნინგი, გაძლიერება, ცხრა ტური საქართველოს გზებზე და ქუთაისის ცენტრის თავისუფალი რუკა ნამდვილი ქუჩებით. მუშაობს ინტერნეტის გარეშე Windows-ზე, Linux-სა და Android-ზე.
 
 ## ჩამოტვირთვა
 
@@ -60,4 +60,5 @@ chmod +x Sakartvelos-Gzebze-Linux.AppImage
 ## გამოყენებული ნამუშევრები
 
 - [three.js](https://threejs.org) r128, MIT ლიცენზია
+- ქუთაისის რუკის მონაცემები: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-ის მონაწილეები, ODbL
 - [Noto Sans Georgian](https://fonts.google.com/noto), SIL Open Font License 1.1
