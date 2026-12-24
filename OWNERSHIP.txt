@@ -1,0 +1,13 @@
+საქართველოს გზებზე (Sakartvelos Gzebze)
+Owner: temo1029, https://github.com/temo1029
+Repository: https://github.com/temo1029/sakartvelos-gzebze
+First commit: a0af2d293760d340b427449e4e0f928ba41e11e3 (2026-12-23)
+Statement date: 2026-12-24
+Release 11, update/index.html, SHA-256: f4c8b5d7651a43fc7b3ccd4ae7de4ee80428b70849a00f8d75cee1503dba3e4c
+
+This statement is signed with the owner's private key. Every game update is
+signed with the same key, and the installed apps accept no other. Whoever
+claims to own the game can be asked to sign a new sentence with that key.
+
+Check:
+  openssl dgst -sha256 -verify ownership-key.pem -signature OWNERSHIP.sig OWNERSHIP.txt

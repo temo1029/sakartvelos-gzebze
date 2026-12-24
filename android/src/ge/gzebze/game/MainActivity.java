@@ -6,6 +6,8 @@ import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
+import android.content.pm.ActivityInfo;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -74,6 +76,23 @@ public class MainActivity extends Activity {
                 waitForGarage();
             }
         });
+        web.addJavascriptInterface(new Object() {
+            /** Holds the screen in one direction; an empty name lets it turn with the phone again. */
+            @JavascriptInterface
+            public void turn(String way) {
+                final int o = "portrait-primary".equals(way) ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                    : "portrait-secondary".equals(way) ? ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT
+                    : "landscape-primary".equals(way) ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                    : "landscape-secondary".equals(way) ? ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
+                    : ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        setRequestedOrientation(o);
+                    }
+                });
+            }
+        }, "GZ");
         setContentView(web);
         web.loadUrl(HOME);
     }

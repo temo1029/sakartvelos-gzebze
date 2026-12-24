@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- საქართველოს გზებზე. © 2026 temo1029. All rights reserved. https://github.com/temo1029/sakartvelos-gzebze -->
 <html lang="ka">
 <head>
 <meta charset="utf-8">
@@ -124,6 +125,9 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
 /* one scale for every screen: fit() sets --z and the classes nar (narrow), low (short), tc (touch) */
 #menu,#hud,#msg,.ov,#ped{zoom:var(--z,1)}
 :root{--il:calc(env(safe-area-inset-left,0px)/var(--z,1));--ir:calc(env(safe-area-inset-right,0px)/var(--z,1));--it:calc(env(safe-area-inset-top,0px)/var(--z,1));--ib:calc(env(safe-area-inset-bottom,0px)/var(--z,1))}
+html.r90{--il:calc(env(safe-area-inset-top,0px)/var(--z,1));--it:calc(env(safe-area-inset-right,0px)/var(--z,1));--ir:calc(env(safe-area-inset-bottom,0px)/var(--z,1));--ib:calc(env(safe-area-inset-left,0px)/var(--z,1))}
+html.r180{--il:calc(env(safe-area-inset-right,0px)/var(--z,1));--it:calc(env(safe-area-inset-bottom,0px)/var(--z,1));--ir:calc(env(safe-area-inset-left,0px)/var(--z,1));--ib:calc(env(safe-area-inset-top,0px)/var(--z,1))}
+html.r270{--il:calc(env(safe-area-inset-bottom,0px)/var(--z,1));--it:calc(env(safe-area-inset-left,0px)/var(--z,1));--ir:calc(env(safe-area-inset-top,0px)/var(--z,1));--ib:calc(env(safe-area-inset-right,0px)/var(--z,1))}
 #menu{padding:var(--it) var(--ir) var(--ib) var(--il)}#top,#cats,#strip,#foot{flex:none}#mid{min-height:0}
 #hud{left:var(--il);right:var(--ir);top:var(--it);bottom:var(--ib)}
 .ov{padding:calc(24px + var(--it)) calc(clamp(20px,7vw,110px) + var(--ir)) calc(24px + var(--ib)) calc(clamp(20px,7vw,110px) + var(--il))}
@@ -139,7 +143,7 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
 .low .ov{padding-block:calc(12px + var(--it)) calc(12px + var(--ib));padding-inline:calc(28px + var(--il)) calc(28px + var(--ir))}.low .sg{width:min(660px,100%)}.low .sg h2{font-size:32px}.low .sg p{margin-top:5px;max-width:none}.low .row{margin-top:14px;gap:8px 16px}.low .row .go{min-height:44px;padding:4px 20px;font-size:18px}.low #goals{margin-top:8px}.low #goals li{padding:1px 0}.low #nums{margin-top:8px}.low #nums b{font-size:28px}.low .rk{margin-top:6px}.low .rk li{min-height:26px}
 .low #nA{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.low #nA>h2,.low #nA>p,.low #nA>.row{grid-column:1/-1}.low #nA>label{grid-row:3}.low #nA>input{grid-row:4;width:100%}.low #nA>.row{grid-row:5}
 .tc #keys{display:none}.tc #hL{width:min(300px,190px + 12vw)}.nar.tc #hL{width:190px}
-#cop{display:grid;gap:6px;margin-top:12px}#cop div{display:flex;align-items:center;gap:6px}#cop span{flex:0 0 10.4em}#cop button{flex:0 1 150px;min-height:44px;padding:0 6px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff40;font-weight:700;font-size:15px;white-space:nowrap}#cop button[aria-pressed=true]{background:#fff;color:#14161a}#cop button.q{flex:0 0 44px;font-size:20px}#cop b{flex:0 0 56px;text-align:center;font-variant-numeric:tabular-nums}.nar #cop span{flex-basis:6.4em;line-height:1.2}.low #cop{margin-top:8px;gap:5px}.low #cop button{min-height:40px}
+#cop{display:grid;gap:6px;margin-top:12px}#cop div{display:flex;align-items:center;gap:6px}#cop span{flex:0 0 10.4em}#cop button{flex:0 1 150px;min-height:44px;padding:0 6px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff40;font-weight:700;font-size:15px;white-space:nowrap}#cop button[aria-pressed=true]{background:#fff;color:#14161a}#cop button.q{flex:0 0 44px;font-size:20px}#cop b{flex:0 0 56px;text-align:center;font-variant-numeric:tabular-nums}.nar #cop span{flex-basis:6.4em;line-height:1.2}.nar #cop [data-o=rot]:not(.q){font-size:13px;padding:0 2px;flex-grow:1}.own{font-size:13px!important;color:var(--m)!important}.low #cop{margin-top:6px;gap:4px}.low #cop button{min-height:38px}
 #pad.pd [data-k=g],#pad.pd [data-k=b]{border-radius:14px 14px 10px 10px;align-items:end;padding-bottom:.5em;text-shadow:0 1px 3px #000;transform-origin:50% 100%;border:2px solid #d5dade;background:linear-gradient(#0000 58%,#0c0e12d0 74%),repeating-linear-gradient(#aab1b8 0 5px,#2a2e34 5px 13px);box-shadow:0 6px 14px #0008}#pad.pd .dn{filter:brightness(1.25);transform:perspective(260px) rotateX(calc(var(--v,1)*-24deg)) scale(.97)}#pad.pd.ed .dn{transform:none}
 #ctl{z-index:6;background:linear-gradient(90deg,#0b0d10fa 45%,#0b0d10b8)}#ctm{min-height:1.5em;color:var(--m)}#ckb{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 26px;margin-top:12px}#ckb div{display:grid;grid-template-columns:1fr 78px 78px;gap:6px;align-items:center}
 #ckb button{height:42px;padding:0 4px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff40;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}#ckb button:hover{background:#ffffff33}#ckb .on{background:var(--y)!important;color:#17130a}#ctl .sg{width:min(620px,100%)}.tc #ckb,html:not(.tc) #ctp{display:none}
@@ -162,7 +166,7 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
 </div>
 <div class="ov" id="ctl" hidden><div class="sg"><h2>მართვა</h2><p id="ctm" role="status"></p><div id="cop"></div><div id="ckb"></div><div class="row"><button class="go" id="ctx">მზადაა</button><button class="go alt" id="ctp">ეკრანის ღილაკები</button><button class="go alt" id="ctr">საწყისი</button></div></div></div>
 <div id="edb" hidden></div><div id="ped" hidden><p>გადაათრიე ღილაკები სასურველ ადგილას.</p><div><span>ზომა</span><button data-e="s-" aria-label="ღილაკების შემცირება">−</button><b id="peS"></b><button data-e="s+" aria-label="ღილაკების გაზრდა">+</button></div><div><span>სიმკვეთრე</span><button data-e="o-" aria-label="სიმკვეთრის შემცირება">−</button><b id="peO"></b><button data-e="o+" aria-label="სიმკვეთრის გაზრდა">+</button></div><div><button class="go" data-e="ok">მზადაა</button><button class="go alt" data-e="re">საწყისი</button></div></div>
-<div class="ov" id="save" hidden><div class="sg"><h2>შენახვა</h2><p>თამაში პროგრესს თავისით ინახავს ამ მოწყობილობაზე. სხვაგან გადასატანად დააკოპირე კოდი და იქ ჩასვი.</p><textarea id="code" spellcheck="false" autocomplete="off" aria-label="პროგრესის კოდი"></textarea><p id="svm" role="status"></p><div class="row"><button class="go" id="svc">კოპირება</button><button class="go alt" id="svl">ჩატვირთვა</button><button class="go alt" id="svx">დახურვა</button></div></div></div>
+<div class="ov" id="save" hidden><div class="sg"><h2>შენახვა</h2><p>თამაში პროგრესს თავისით ინახავს ამ მოწყობილობაზე. სხვაგან გადასატანად დააკოპირე კოდი და იქ ჩასვი.</p><textarea id="code" spellcheck="false" autocomplete="off" aria-label="პროგრესის კოდი"></textarea><p id="svm" role="status"></p><div class="row"><button class="go" id="svc">კოპირება</button><button class="go alt" id="svl">ჩატვირთვა</button><button class="go alt" id="svx">დახურვა</button></div><p class="own">© 2026 temo1029. ყველა უფლება დაცულია.</p></div></div>
 <div class="ov" id="net" hidden><div class="sg">
   <div id="nA"><h2>ონლაინ</h2><p>ორიდან ოთხ მოთამაშემდე. ერთი ქმნის ოთახს, დანარჩენები მისი კოდით შედიან.</p>
     <label for="nN">შენი სახელი</label><input id="nN" maxlength="12" autocomplete="off" spellcheck="false" placeholder="მძღოლი">
@@ -171,14 +175,14 @@ h1,h2,h3,b{font-stretch:76%;font-weight:800}
   <div id="nB" hidden><h2 id="nC"></h2><p>გაუგზავნე ეს კოდი მეგობრებს. <button id="nK">კოდის კოპირება</button></p><ul id="nL" class="rk"></ul><p id="nT"></p>
     <div class="row"><button class="go" id="nG"></button><button class="go alt" id="nZ">გარაჟი</button><button class="go alt" id="nE">ოთახიდან გასვლა</button></div></div>
   <p id="nst" role="status"></p></div></div>
-<div class="ov" id="pause" hidden><div class="sg"><h2 id="pT">პაუზა</h2><p id="pI">გარაჟში დაბრუნებისას ნაგროვები ქულები შეგრჩება.</p><div class="row"><button class="go" id="resume">გაგრძელება</button><button class="go alt" id="pct">მართვა</button><button class="go alt" data-garage>გარაჟი</button></div></div></div>
+<div class="ov" id="pause" hidden><div class="sg"><h2 id="pT">პაუზა</h2><p id="pI">გარაჟში დაბრუნებისას ნაგროვები ქულები შეგრჩება.</p><div class="row"><button class="go" id="resume">გაგრძელება</button><button class="go alt" id="pct">მართვა</button><button class="go alt" id="prt">⟳ შებრუნება</button><button class="go alt" data-garage>გარაჟი</button></div></div></div>
 <div class="ov" id="end" hidden><div class="sg">
   <h2 id="eT"></h2><p id="eP"></p>
   <div id="nums"><div><b id="eS"></b><span>ქულა</span></div><div><b id="eM"></b><span>დრო</span></div><div><b id="eB"></b><span>რეკორდი</span></div></div>
   <ul id="goals"></ul><p id="eW"></p>
   <div class="row"><button class="go" id="again">თავიდან</button><button class="go alt" id="next">შემდეგი ტური</button><button class="go alt" data-garage>გარაჟი</button></div>
 </div></div>
-<div id="load"><span>იტვირთება…<small>პირველად შეიძლება 20 წამამდე გაგრძელდეს</small></span></div>
+<div id="load"><span>იტვირთება…<small>პირველად შეიძლება 20 წამამდე გაგრძელდეს</small><small>© 2026 temo1029</small></span></div>
 <script>
 /* plain old JavaScript: says what went wrong even where the game itself can't run */
 window.onerror=function(m){var l=document.getElementById('load');if(l&&!l.hidden&&l.textContent.indexOf('3D')<0)l.textContent='თამაში ვერ ჩაირთო. განაახლე ბრაუზერი ან სცადე სხვა. ('+String(m).slice(0,120)+')'};
@@ -815,13 +819,13 @@ function light(p){const[a,b,w]=W.zi(p),A=a.sky,B=b.sky,t=W.t,m=k=>lin(A[k]).lerp
 
 /* ---------- state ---------- */
 let N=null,mode='menu',S=null,shake=0,horn=0,flash=0,car=null,yaw=2.5,yawV=.22,drag=null,objs=new T3.Group(),meshes=[],camP=new T3.Vector3(),camL=new T3.Vector3(),snap=true;
-scene.add(objs);
+scene.add(objs);objs.userData.tag='MEUCIC3Qn9h/2wHvd7YXyV+w2x99MgbFLj3fzfymNgFxceX6AiEA5i1+pQVSLzi9ACyLUP8j7cxBuxujgfo+Lud4ch3tV8Q=';
 /* how the player drives: wheel by buttons or by turning the phone, buttons or pedals, gas by hand or by itself */
 const drv={s:0,on:false,a:0,no:'',asked:false,wl:null},drvOf=()=>{const d=cfg.drv&&typeof cfg.drv=='object'?cfg.drv:{};return cfg.drv={st:d.st=='tilt'?'tilt':'btn',ped:d.ped=='ped'?'ped':'btn',auto:d.auto?1:0,sn:typeof d.sn=='number'&&d.sn>=.5&&d.sn<=2?d.sn:1}};
 function inp(){const d=cfg.drv||drvOf();if(d.auto)K.g=K.b?0:1;drv.s=0;
   if(touch&&d.st=='tilt'&&drv.on){const a=Math.abs(drv.a),f=cl((a-1.5)/(27/d.sn-1.5),0,1);drv.s=Math.sign(drv.a)*Math.pow(f,1.15)}
   if(touch&&(d.auto||d.st=='tilt')&&!drv.wl&&navigator.wakeLock&&!document.hidden){/* no touches for a while: keep the screen on */drv.wl=1;navigator.wakeLock.request('screen').then(w=>w.addEventListener('release',()=>drv.wl=null)).catch(()=>{})}}
-function tiltEv(e){if(e.beta==null||e.gamma==null)return;const b=e.beta*PI/180,g=e.gamma*PI/180,o=(screen.orientation?.angle??window.orientation??0)*PI/180,
+function tiltEv(e){if(e.beta==null||e.gamma==null)return;const b=e.beta*PI/180,g=e.gamma*PI/180,o=(ang()+RTN)*PI/180,
   /* which way is up, as seen by the phone, then along the right edge of the picture */
   ux=-Math.cos(b)*Math.sin(g)*Math.cos(o)-Math.sin(b)*Math.sin(o),v=-Math.asin(cl(ux,-1,1))*180/PI;drv.a+=(v-drv.a)*.45;if(!drv.on){drv.on=true;drv.a=v;pads();opts()}}
 /* iPhones ask for permission, and only after a tap */
@@ -1016,11 +1020,27 @@ function place(){const s=mode=='menu'&&curTab>0;(s?studio:scene).add(car);inStud
 /* ---------- drawing ---------- */
 let q=1;
 /* phones differ in size, not in layout: the shorter side always counts as about 390 units */
-let UZ=1,nar=false;function fit(){const D=document.documentElement,c=D.classList;if(/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&touch&&D.style.getPropertyValue('--z'))return;/* the keyboard is open: keep the size */
+let UZ=1,nar=false;/* the picture can stay put while the phone turns. RTN is how far it is turned back against the page, clockwise. Locked: only the player turns it; otherwise it still holds while driving */
+let RTN=0,rotHeld=null,rotAsk='';const ang=()=>((Math.round((screen.orientation?.angle??window.orientation??0)/90)*90)%360+360)%360,
+  rotOf=()=>{const o=cfg.rot&&typeof cfg.rot=='object'?cfg.rot:{};return cfg.rot={m:o.m?1:0,a:[0,90,180,270].includes(o.a)?o.a:0}},
+  rotWant=()=>{if(!touch)return null;const o=cfg.rot||rotOf();if(o.m){rotHeld=null;return o.a}if((mode=='play'||mode=='count')&&$('pause').hidden)return rotHeld??=ang();return rotHeld=null},
+  rotCalc=()=>{const w=rotWant();return w==null?0:((w-ang())%360+360)%360};
+/* where the system itself can hold the screen, let it; the page covers the rest */
+function rotSys(){const w=rotWant();let t='';if(w!=null){const n=screen.orientation?.type||'',a=ang();t=a==w?n:n.startsWith('portrait')==(a%180==0)&&n?({0:'portrait-primary',90:'landscape-primary',180:'portrait-secondary',270:'landscape-secondary'})[w]:''}
+  if(t==rotAsk)return;rotAsk=t;try{if(window.GZ?.turn)GZ.turn(t);else if(t)screen.orientation?.lock?.(t)?.catch?.(()=>{});else screen.orientation?.unlock?.()}catch{}}
+/* a point on the page, as seen on the turned picture */
+const pt=e=>{const x=e.clientX,y=e.clientY;return RTN==90?{x:y,y:innerWidth-x}:RTN==270?{x:innerHeight-y,y:x}:RTN==180?{x:innerWidth-x,y:innerHeight-y}:{x,y}};
+function rotView(){RTN=rotCalc();const q=RTN%180?1:0,w=innerWidth,h=innerHeight,b=document.body.style;VW=q?h:w;VH=q?w:h;
+  if(!RTN)b.position=b.left=b.top=b.width=b.height=b.transform=b.transformOrigin='';
+  else{b.position='fixed';b.left=b.top='0';b.width=VW+'px';b.height=VH+'px';b.transformOrigin='0 0';b.transform=RTN==90?`translate(${w}px,0) rotate(90deg)`:RTN==270?`translate(0,${h}px) rotate(-90deg)`:`translate(${w}px,${h}px) rotate(180deg)`}
+  for(const a of[90,180,270])document.documentElement.classList.toggle('r'+a,RTN==a)}
+/* turn by hand: upright, on one side, on the other */
+function rotTurn(){const o=rotOf(),c=(ang()+RTN)%360,L=[0,90,270];cfg.rot={m:1,a:L[(L.indexOf(c)+1)%3]};rotSys();view();opts();save()}
+function fit(){const D=document.documentElement,c=D.classList;if(/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&touch&&D.style.getPropertyValue('--z'))return;/* the keyboard is open: keep the size */
   const a=Math.min(VW,VH);UZ=touch?cl(a/390,.72,1.7):cl(VH/1000,1,1.8);const w=VW/UZ,h=VH/UZ;nar=w<=760&&h>560;D.style.setProperty('--z',UZ.toFixed(3));c.toggle('tc',touch);c.toggle('nar',nar);c.toggle('low',h<=560);pads()}
-function view(){VW=innerWidth;VH=innerHeight;fit();const p=Math.min(devicePixelRatio||1,touch?1.6:1.75,Math.sqrt((touch?1.5e6:2.6e6)/VW/VH))*q;R.setPixelRatio(1);R.setSize(Math.round(VW*p),Math.round(VH*p),false);targets(Math.round(VW*p),Math.round(VH*p));cam.aspect=VW/VH;
+function view(){rotView();fit();const p=Math.min(devicePixelRatio||1,touch?1.6:1.75,Math.sqrt((touch?1.5e6:2.6e6)/VW/VH))*q;R.setPixelRatio(1);R.setSize(Math.round(VW*p),Math.round(VH*p),false);targets(Math.round(VW*p),Math.round(VH*p));cam.aspect=VW/VH;
   if(mode=='menu'){const n=nar;cam.setViewOffset(VW,VH,n?0:curTab==0?-VW*.14:-VW*.015,VH*(n?.2:VH/UZ<=560?.19:.09),VW,VH)}else if(VH>VW)cam.setViewOffset(VW,VH,0,VH*.09,VW,VH);else cam.clearViewOffset();cam.updateProjectionMatrix()}
-addEventListener('resize',view);{/* some phones report the new size late after a turn */const again=()=>{for(const t of[120,400,900])setTimeout(()=>{if(innerWidth!=VW||innerHeight!=VH)view()},t)};addEventListener('orientationchange',again);addEventListener('pageshow',again);visualViewport?.addEventListener('resize',again)}
+addEventListener('resize',view);{/* some phones report the new size late after a turn */const again=()=>{for(const t of[120,400,900])setTimeout(()=>{if(rotCalc()!=RTN||(RTN%180?innerHeight!=VW||innerWidth!=VH:innerWidth!=VW||innerHeight!=VH))view()},t)};addEventListener('orientationchange',again);screen.orientation?.addEventListener?.('change',()=>{view();again()});addEventListener('pageshow',again);visualViewport?.addEventListener('resize',again)}
 const wantP=new T3.Vector3(),wantL=new T3.Vector3();
 const SHOT={3:[.62,.13,7.9,.75],0:[.62,.17,7.8,.8],1:[.62,.13,7.9,.75],rim:[1.2,.06,4.6,.5],roof:[.7,.42,7,1.1],sp:[2.45,.24,6.4,.9],neon:[.9,.1,7.4,.5],dec:[.95,.34,7,.7],col:[.62,.15,7.6,.75],plate:[PI-.35,.12,5,.55]};let look=0,orb=[.62,.13,8.6,.75],turn=0;
 function draw(now,dt){
@@ -1144,7 +1164,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('tabs').addEventListener('keydown',e=>{const O=[0,1,3,2],i=O.indexOf(+document.activeElement.id[1]),n=e.key=='ArrowRight'?O[(i+1)%4]:e.key=='ArrowLeft'?O[(i+3)%4]:-1;if(n>=0){tab(n);$('t'+n).focus()}});
 $('strip').addEventListener('input',e=>{if(e.target.id=='plate'){cfg.plate=e.target.value.toUpperCase().slice(0,8);plateTex.paint();save()}});
 $('strip').addEventListener('wheel',e=>{if(!e.deltaX)$('strip').scrollLeft+=e.deltaY},{passive:true});
-{const cv=$('c');cv.addEventListener('pointerdown',e=>{if(mode=='menu'){drag=e.clientX;cv.setPointerCapture?.(e.pointerId)}});cv.addEventListener('pointermove',e=>{if(drag!=null){if(inC)look=cl(look-(e.clientX-drag)*.005,-2.6,2.6);else turn-=(e.clientX-drag)*.008;drag=e.clientX}});for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>drag=null)}
+{const cv=$('c');cv.addEventListener('pointerdown',e=>{if(mode=='menu'){drag=pt(e).x;cv.setPointerCapture?.(e.pointerId)}});cv.addEventListener('pointermove',e=>{if(drag!=null){if(inC)look=cl(look-(pt(e).x-drag)*.005,-2.6,2.6);else turn-=(pt(e).x-drag)*.008;drag=pt(e).x}});for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>drag=null)}
 if(touch)$('keys').hidden=true;
 
 /* ---------- progress code: carries points, cars, parts, upgrades, records and looks to another device ---------- */
@@ -1182,7 +1202,7 @@ const nextCam=()=>{cfg.cam=((cfg.cam|0)+1)%4;save();snap=true;say(['უკნი
 const ACT={g:'გაზი',b:'მუხრუჭი',l:'მარცხნივ',r:'მარჯვნივ',n:'ნიტრო',h:'სიგნალი',c:'კამერა',p:'პაუზა',m:'ხმა'},KDEF={g:['ArrowUp','KeyW'],b:['ArrowDown','KeyS'],l:['ArrowLeft','KeyA'],r:['ArrowRight','KeyD'],n:['Space',''],h:['KeyH',''],c:['KeyC',''],p:['KeyP',''],m:['KeyM','']};let KEYS={},wait=null;
 const kn=c=>!c?'–':({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Space',ShiftLeft:'Shift ←',ShiftRight:'Shift →',Enter:'Enter',NumpadEnter:'Num Enter',Backspace:'Bksp'})[c]||c.replace(/^Key|^Digit/,'').replace(/^Numpad/,'Num ');
 function keysOf(){const o={},seen=new Set();for(const a in ACT){const v=Array.isArray(cfg.keys?.[a])?cfg.keys[a]:KDEF[a];o[a]=[0,1].map(i=>{const c=v[i];return typeof c=='string'&&/^[A-Za-z0-9]{1,24}$/.test(c)&&c!='Escape'&&!seen.has(c)?(seen.add(c),c):''})}return o}
-function setKeys(){cfg.keys=keysOf();drvOf();KEYS={};for(const a in ACT)for(const c of cfg.keys[a])if(c)KEYS[c]=a;for(const k in K)K[k]=0;
+function setKeys(){cfg.keys=keysOf();drvOf();rotOf();KEYS={};for(const a in ACT)for(const c of cfg.keys[a])if(c)KEYS[c]=a;for(const k in K)K[k]=0;
   const kb=a=>'<kbd>'+kn(cfg.keys[a].find(Boolean))+'</kbd>';$('keys').innerHTML=[kb('g')+' გაზი',kb('l')+kb('r')+' საჭე',...['b','n','h','c','p'].map(a=>kb(a)+' '+ACT[a].toLowerCase())].join(' &nbsp; ');
   $('ckb').innerHTML=Object.keys(ACT).map(a=>`<div><span>${ACT[a]}</span>${[0,1].map(i=>`<button data-a="${a}" data-i="${i}" aria-label="${ACT[a]}, ${i+1}: ${kn(cfg.keys[a][i])}">${kn(cfg.keys[a][i])}</button>`).join('')}</div>`).join('')}
 /* touch buttons: [distance from the side, from the bottom] of the centre in units; what the player moves is kept as a share of the screen, apart for upright and sideways */
@@ -1193,17 +1213,18 @@ function padOf(){const p=cfg.pad&&typeof cfg.pad=='object'?cfg.pad:{},n=(v,a,b)=
 function pads(){const p=padOf(),d=drvOf(),m=p[pset()],k1=UZ*p.s,cs=getComputedStyle($('menu')),I=[cs.paddingLeft,cs.paddingRight,cs.paddingBottom].map(v=>(parseFloat(v)||0)*UZ),z=UZ*Math.max(1,p.s);$('pad').style.setProperty('--po',p.o);$('pad').classList.toggle('pd',d.ped=='ped');
   for(const b of padB()){const k=pk(b),q=pspot(k),[w,h]=pdim(k).map(v=>v*k1),X=m[k]?m[k][0]*VW:q[0]<0?I[0]-q[0]*z:VW-I[1]-q[0]*z,Y=m[k]?m[k][1]*VH:VH-I[2]-q[1]*z;b.hidden=k=='g'&&!!d.auto||(k=='l'||k=='r')&&d.st=='tilt'&&drv.on;
     b.style.cssText=`left:${cl(X,w/2,VW-w/2)-w/2}px;top:${cl(Y,h/2,VH-h/2)-h/2}px;width:${w}px;height:${h}px;font-size:${68*k1*(k=='g'?.22:.19)}px`}}
-const opts=()=>{const d=drvOf(),row=(n,k,o)=>`<div role="group" aria-label="${n}"><span>${n}</span>${o.map(([v,t])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${d[k]==v}">${t}</button>`).join('')}</div>`;
-  $('cop').innerHTML=(touch?row('საჭე','st',[['btn','ღილაკები'],['tilt','დახრა']])+(d.st=='tilt'?`<div><span>დახრის სიმძაფრე</span><button class="q" data-o="sn" data-v="-" aria-label="დახრის სიმძაფრის შემცირება">−</button><b>${Math.round(d.sn*100)}%</b><button class="q" data-o="sn" data-v="+" aria-label="დახრის სიმძაფრის გაზრდა">+</button></div>`:'')+row('გაზი და მუხრუჭი','ped',[['btn','ღილაკები'],['ped','პედლები']]):'')+row('წასვლა','auto',[[0,'ხელით'],[1,'ავტომატური']]);
+const opts=()=>{const d=drvOf(),_r=rotOf(),row=(n,k,o)=>`<div role="group" aria-label="${n}"><span>${n}</span>${o.map(([v,t])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${d[k]==v}">${t}</button>`).join('')}</div>`;
+  $('cop').innerHTML=(touch?row('საჭე','st',[['btn','ღილაკები'],['tilt','დახრა']])+(d.st=='tilt'?`<div><span>დახრის სიმძაფრე</span><button class="q" data-o="sn" data-v="-" aria-label="დახრის სიმძაფრის შემცირება">−</button><b>${Math.round(d.sn*100)}%</b><button class="q" data-o="sn" data-v="+" aria-label="დახრის სიმძაფრის გაზრდა">+</button></div>`:'')+row('გაზი და მუხრუჭი','ped',[['btn','ღილაკები'],['ped','პედლები']]):'')+(touch?`<div role="group" aria-label="ეკრანის ბრუნვა"><span>ეკრანის ბრუნვა</span><button data-o="rot" data-v="0" aria-pressed="${!cfg.rot.m}">ავტომატური</button><button data-o="rot" data-v="1" aria-pressed="${!!cfg.rot.m}">ჩაკეტილი</button><button class="q" data-o="rot" data-v="t" aria-label="ეკრანის შებრუნება">⟳</button></div>`:'')+row('წასვლა','auto',[[0,'ხელით'],[1,'ავტომატური']]);
   if(touch&&d.st=='tilt'&&drv.no&&!drv.on)ctM(drv.no)};
-$('cop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=cfg.drv,k=b.dataset.o,v=b.dataset.v;if(k=='sn')d.sn=cl(Math.round(d.sn*10+(v=='+'?1:-1))/10,.5,2);else d[k]=k=='auto'?+v:v;for(const q in K)K[q]=0;
+$('cop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=cfg.drv,k=b.dataset.o,v=b.dataset.v;
+  if(k=='rot'){if(v=='t')rotTurn();else{const a=(ang()+RTN)%360;cfg.rot={m:+v,a};rotSys();view();opts();save()}ctM(cfg.rot.m?'ეკრანი ადგილზე რჩება. შესაბრუნებლად დააჭირე ⟳-ს.':'ეკრანი ტელეფონს მიჰყვება, მაგრამ თამაშის დროს არ ბრუნდება.');$('cop').querySelector(`[data-o="rot"][data-v="${v}"]`)?.focus();return}if(k=='sn')d.sn=cl(Math.round(d.sn*10+(v=='+'?1:-1))/10,.5,2);else d[k]=k=='auto'?+v:v;for(const q in K)K[q]=0;
   if(k=='st'){drv.no='';if(v=='tilt'){drv.asked=false;if(drv.on)ctM('დახარე ტელეფონი მარცხნივ ან მარჯვნივ, როგორც საჭე.');else ctM('დახარე ტელეფონი მარცხნივ ან მარჯვნივ, როგორც საჭე. თუ გკითხავს, დართე ნება.')}}
   if(k=='auto')ctM(+v?'მანქანა თვითონ მიდის, შენ საჭე და მუხრუჭი გრჩება.':'მანქანა მხოლოდ გაზის დაჭერით მიდის.');if(k=='ped')ctM(v=='ped'?'რაც უფრო მაღლა დააჭერ პედალს, მით უფრო ძლიერია.':'ჩვეულებრივი ღილაკები.');
   opts();pads();save();$('cop').querySelector(`[data-o="${k}"][data-v="${v}"]`)?.focus()};
 let ed=false;const edit=v=>{ed=v;$('pad').classList.toggle('ed',v);$('edb').hidden=$('ped').hidden=!v;if(v){$('ctl').hidden=true;$('pad').hidden=false;pedT()}else{$('pad').hidden=mode!='play'&&mode!='count';$('ctl').hidden=false;save();$('ctp').focus()}},pedT=()=>{pads();$('peS').textContent=Math.round(cfg.pad.s*100)+'%';$('peO').textContent=Math.round(cfg.pad.o*100)+'%'};
 $('ped').onclick=e=>{const v=e.target.closest('button')?.dataset.e;if(!v)return;const p=cfg.pad;if(v=='ok')return edit(false);if(v=='re'){p[pset()]={};p.s=p.o=1}else if(v[0]=='s')p.s=cl(Math.round(p.s*10+(v[1]=='+'?1:-1))/10,.6,1.6);else p.o=cl(Math.round(p.o*10+(v[1]=='+'?1:-1))/10,.2,1);pedT();save()};
 const ctM=t=>$('ctm').textContent=t,ctl=v=>{wait=null;$('ctl').hidden=!v;ctM(touch?'ღილაკების ადგილი, ზომა და სიმკვეთრე შენზე მოირგე.':'დააჭირე უჯრას და შემდეგ სასურველ კლავიშს. თითო მოქმედებას ორი კლავიში შეიძლება ჰქონდეს.');if(v){setKeys();opts();$('ctx').focus({preventScroll:true})}else save()};
-let ctF=null;$('ctb').onclick=$('pct').onclick=e=>{ctF=e.currentTarget;ctl(true)};$('ctx').onclick=()=>{ctl(false);ctF?.focus()};$('ctp').onclick=()=>edit(true);$('ctr').onclick=()=>{wait=null;cfg.keys=null;cfg.pad=null;cfg.drv=null;setKeys();pads();opts();save();ctM('საწყისი განლაგება დაბრუნდა.')};
+let ctF=null;$('ctb').onclick=$('pct').onclick=e=>{ctF=e.currentTarget;ctl(true)};$('ctx').onclick=()=>{ctl(false);ctF?.focus()};$('ctp').onclick=()=>edit(true);$('prt').hidden=!touch;$('prt').onclick=()=>rotTurn();$('ctr').onclick=()=>{wait=null;cfg.keys=null;cfg.pad=null;cfg.drv=null;cfg.rot=null;setKeys();view();pads();opts();save();ctM('საწყისი განლაგება დაბრუნდა.')};
 $('ckb').onclick=e=>{const b=e.target.closest('button');if(!b)return;setKeys();wait=[b.dataset.a,+b.dataset.i];const n=$('ckb').querySelector(`[data-a="${wait[0]}"][data-i="${wait[1]}"]`);n.classList.add('on');n.textContent='…';n.focus();ctM('დააჭირე კლავიშს. Esc აუქმებს, Delete ასუფთავებს.')};
 addEventListener('keydown',e=>{if($('ctl').hidden&&!ed)return;if(ed){if(e.key=='Escape'){edit(false);e.stopImmediatePropagation()}return}e.stopImmediatePropagation();
   if(!wait){if(e.key=='Escape')$('ctx').click();return}e.preventDefault();if(e.repeat)return;const[a,i]=wait,c=e.code;wait=null;let t='';
@@ -1222,10 +1243,10 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTA
   e.preventDefault();if(go1)K[a]=1;else if(e.repeat);else if(a=='n')boost();else if(a=='h')honk();else if(a=='c')nextCam()});
 addEventListener('keyup',e=>{const a=KEYS[e.code];if('gblr'.includes(a||'-')){/* the other key of the pair may still be down */K[a]=0}if(e.code=='Space'&&mode=='play'&&$('pause').hidden)e.preventDefault()});
 /* moving the touch buttons */
-$('pad').addEventListener('pointerdown',e=>{if(!ed)return;const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const R0=b.getBoundingClientRect(),dx=R0.left+R0.width/2-e.clientX,dy=R0.top+R0.height/2-e.clientY,id=e.pointerId;b.classList.add('dn');b.setPointerCapture?.(id);
-  const mv=v=>{if(v.pointerId!=id)return;const h=b.offsetWidth/2,g=b.offsetHeight/2;cfg.pad[pset()][pk(b)]=[cl(v.clientX+dx,h,VW-h)/VW,cl(v.clientY+dy,g,VH-g)/VH].map(q=>+q.toFixed(4));pads()},up=v=>{if(v.pointerId!=id)return;b.classList.remove('dn');b.removeEventListener('pointermove',mv);for(const t of['pointerup','pointercancel'])b.removeEventListener(t,up);save()};
+$('pad').addEventListener('pointerdown',e=>{if(!ed)return;const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const p0=pt(e),dx=b.offsetLeft+b.offsetWidth/2-p0.x,dy=b.offsetTop+b.offsetHeight/2-p0.y,id=e.pointerId;b.classList.add('dn');b.setPointerCapture?.(id);
+  const mv=v=>{if(v.pointerId!=id)return;const h=b.offsetWidth/2,g=b.offsetHeight/2,p1=pt(v);cfg.pad[pset()][pk(b)]=[cl(p1.x+dx,h,VW-h)/VW,cl(p1.y+dy,g,VH-g)/VH].map(q=>+q.toFixed(4));pads()},up=v=>{if(v.pointerId!=id)return;b.classList.remove('dn');b.removeEventListener('pointermove',mv);for(const t of['pointerup','pointercancel'])b.removeEventListener(t,up);save()};
   b.addEventListener('pointermove',mv);for(const t of['pointerup','pointercancel'])b.addEventListener(t,up)},true);
-document.querySelectorAll('#pad [data-k]').forEach(b=>{const k=b.dataset.k,up=()=>{K[k]=0;b.classList.remove('dn')};/* a pedal is stronger the higher it is pressed */const lvl=e=>{let v=1;if(cfg.drv.ped=='ped'&&(k=='g'||k=='b')){const t=parseFloat(b.style.top),h=parseFloat(b.style.height);v=cl(.4+(1-(e.clientY-t)/h),.4,1)}K[k]=v;b.style.setProperty('--v',v)};b.addEventListener('pointermove',e=>{if(K[k]&&!ed)lvl(e)});b.addEventListener('pointerdown',e=>{e.preventDefault();lvl(e);b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch{}});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,up)});
+document.querySelectorAll('#pad [data-k]').forEach(b=>{const k=b.dataset.k,up=()=>{K[k]=0;b.classList.remove('dn')};/* a pedal is stronger the higher it is pressed */const lvl=e=>{let v=1;if(cfg.drv.ped=='ped'&&(k=='g'||k=='b')){const t=parseFloat(b.style.top),h=parseFloat(b.style.height);v=cl(.4+(1-(pt(e).y-t)/h),.4,1)}K[k]=v;b.style.setProperty('--v',v)};b.addEventListener('pointermove',e=>{if(K[k]&&!ed)lvl(e)});b.addEventListener('pointerdown',e=>{e.preventDefault();lvl(e);b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch{}});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,up)});
 $('horn').addEventListener('pointerdown',e=>{e.preventDefault();honk()});$('turbo').addEventListener('pointerdown',e=>{e.preventDefault();boost()});
 $('start').onclick=$('again').onclick=go;$('resume').onclick=$('pau').onclick=pause;$('snd').onclick=()=>{setMute(!cfg.mute);$('snd').blur()};$('cam').onclick=()=>{nextCam();$('cam').blur()};
 $('next').onclick=()=>{const L=TOURS.filter(t=>!t.free);cfg.tour=L[(L.indexOf(tourOf())+1)%L.length].id;save();go()};
@@ -1509,7 +1530,7 @@ addEventListener('pagehide',()=>{if(N){tell({k:'bye'});N.dead=1;try{N.ws.close()
 
 let t0=0,slow=.012,auto=true;
 /*TEST*/
-function frame(now){/* a frame can carry a stamp from before a slow load, so time never runs backwards */const raw=Math.max(0,(now-t0)/1000||0),dt=Math.min(N&&(N.race||S?.city)?.25:.05,raw);if(now>t0)t0=now;
+function frame(now){if(touch){rotSys();if(rotCalc()!=RTN)view()}/* a frame can carry a stamp from before a slow load, so time never runs backwards */const raw=Math.max(0,(now-t0)/1000||0),dt=Math.min(N&&(N.race||S?.city)?.25:.05,raw);if(now>t0)t0=now;
   const n=Math.ceil(dt/.017);for(let i=0;i<n;i++)step(dt/n);
   if(mode!='pause')draw(now,dt);
   if(mode=='play')hud();if(N)netTick();

@@ -3,7 +3,8 @@
   "productName": "Sakartvelos Gzebze",
   "version": "1.0.0",
   "description": "3D driving game",
-  "author": "Sakartvelos Gzebze",
+  "author": "temo1029",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "main.js",
   "private": true,
   "devDependencies": {
