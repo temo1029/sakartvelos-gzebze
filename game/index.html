@@ -1540,8 +1540,9 @@ function frame(now){if(touch){rotSys();if(rotCalc()!=RTN)view()}/* a frame can c
     skG.gain.setTargetAtTime(on&&S.slide&&!S.air&&Math.abs(S.x)<RH+.3?.16*Math.min(1,S.v/25)*(W.zv(S.pos,z=>z.ice||0)*(1-W.tun(S.pos,10))>.5?.3:1):0,t,.05);wdG.gain.setTargetAtTime(on?v*v*.09+(Math.abs(S.x)>RH+.3?.12*v:0):0,t,.1)}
   requestAnimationFrame(frame)}
 /* keep garage choices and a run alive when a new version of the page arrives */
-const hot=self.claude?.hot,boot=d=>{if(d?.ver==2&&d.cfg){Object.assign(cfg,d.cfg);sane();legal()}plateTex.paint();setTimeout(()=>{if(d?.ver==2&&d.S?.seed){const t=tourOf();t.seed=d.S.seed;t.cr=d.S.cr||t.cr}build(tourOf());dress();ui();
-  if(d?.ver==2&&d.S?.o&&(d.mode=='play'||d.mode=='pause')){S=Object.assign({...DYN},d.S);S.co=S.co||[];S.gr=S.gr||[];S.cT=S.cT||0;S.chain=S.chain||0;S.got=S.got||0;spawn();lifeUI();mode='pause';place();show('pause');snap=true;draw(0,0)}else{show('menu');draw(0,0)}$('load').hidden=true;requestAnimationFrame(frame)},30)};
+const hot=self.claude?.hot,boot=d=>{if(d?.ver==2&&d.cfg){Object.assign(cfg,d.cfg);sane();legal()}plateTex.paint();setTimeout(()=>{if(d?.ver==2&&d.S?.seed&&!d.S.city){const t=tourOf();t.seed=d.S.seed;t.cr=d.S.cr||t.cr}build(tourOf());dress();ui();
+  const garage=()=>{S=null;mode='menu';place();show('menu');draw(0,0)};
+  if(d?.ver==2&&d.S?.o&&!d.S.city&&(d.mode=='play'||d.mode=='pause'))try{S=Object.assign({...DYN},d.S);S.co=S.co||[];S.gr=S.gr||[];S.cT=S.cT||0;S.chain=S.chain||0;S.got=S.got||0;spawn();lifeUI();mode='pause';place();show('pause');snap=true;draw(0,0)}catch(e){/* a drive that can't be picked up again must never block the game */console.warn(e);garage()}else garage();$('load').hidden=true;requestAnimationFrame(frame)},30)};
 hot?.snapshot?.(()=>({ver:2,mode,S,cfg}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
 document.fonts?.load('900 40px "Noto Sans Georgian"','მესტია').then(()=>{plateTex.paint();inks.forEach(f=>f())}).catch(()=>{});
